@@ -22,7 +22,7 @@ import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 
-const IMAGE = 'trmnl/trmnlp:v0.34.1';
+const IMAGE = 'trmnl/trmnlp:v0.35.0';
 // Rule IDs (as `trmnlp lint` prints them, e.g. no_opacity) of findings that don't apply
 // here, each with why; trmnlp skips them (`ignored_lint_rules`, 0.20.0).
 const LINT_ALLOWED = [
@@ -32,6 +32,12 @@ const LINT_ALLOWED = [
   // CSS's clamp to measure. The rule can only be skipped whole, which also skips its px
   // font-size and orientation checks (upstream item 41).
   'no_style_restyling_framework',
+  // Since 0.35.0 (which stopped counting the title bar's title): no title, value, label or
+  // description, "so the text keeps one size on every screen". It doesn't: FullCalendar's
+  // text is sized from the framework's --font-small-font-size times --text-ui-scale (Text
+  // Scale on TRMNL.com), set from the script, and the size classes would follow Scale on
+  // LaraPaper, which the recipe keeps out on purpose (upstream item 55).
+  'framework_elements_used',
 ];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
