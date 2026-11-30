@@ -33,10 +33,14 @@ const LINT_ALLOWED = [
   // font-size and orientation checks (upstream item 41).
   'no_style_restyling_framework',
   // Since 0.35.0 (which stopped counting the title bar's title): no title, value, label or
-  // description, "so the text keeps one size on every screen". It doesn't: FullCalendar's
-  // text is sized from the framework's --font-small-font-size times --text-ui-scale (Text
-  // Scale on TRMNL.com), set from the script, and the size classes would follow Scale on
-  // LaraPaper, which the recipe keeps out on purpose (upstream item 55).
+  // description, "so the text keeps one size on every screen. Use the framework elements with
+  // lg: steps". One size it is, on purpose: like upstream, the text is 16 CSS px times
+  // --text-ui-scale, so it follows Text Scale as framework text does and is about as big on
+  // the TRMNL X (screen--lg, 1.8x density) as on the OG; the X's extra room goes to more
+  // events. FullCalendar draws the text, through class hooks, so title/label/description
+  // would only rename that size (they are 16px times --text-ui-scale on both too). And
+  // LaraPaper sets no size class (screen--md/lg), so lg: steps never apply there (upstream
+  // items 55 and 57).
   'framework_elements_used',
 ];
 

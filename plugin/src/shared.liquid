@@ -1002,8 +1002,9 @@
         // times --text-ui-scale (device x Scale x Text Scale). The calendar uses 16px, like
         // upstream. On TRMNL.com (textFollowsScale, plugin/<variant>/text-scale.liquid) it
         // follows --text-ui-scale like any framework text. LaraPaper derives Scale from the
-        // screen width (its X is always xxlarge, 1.5; upstream item 40), so there it is scaled
-        // by the device and Text Scale only, and "Event text size" makes events smaller.
+        // screen width by default (its X gets xxlarge, 1.5; a device's own Scale setting since
+        // 0.48.0, upstream item 40), so there it is scaled by the device and Text Scale only,
+        // and "Event text size" makes events smaller.
         // Pixel fonts (low-density screens) only come in their own sizes and stay as they are.
         if (screenStyles.getPropertyValue('--font-small-font-smoothing').trim() !== 'none') {
           var textScale = settings.textFollowsScale ? 'var(--text-ui-scale, 1)' : 'var(--device-ui-scale, 1) * var(--modifier-text-scale, 1)';
