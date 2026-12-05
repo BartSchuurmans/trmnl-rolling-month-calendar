@@ -7,6 +7,7 @@
 //   HA_URL=http://ha:8123 HA_TOKEN=... HA_CALENDARS=calendar.family,calendar.work node render.mjs
 //   node render.mjs --set first_day=0 --set time_format=am/pm --device og
 //   node render.mjs --device frame                      the TRMNL Frame (frame-portrait), as LaraPaper draws it
+//   node render.mjs --device bwry                       the TRMNL OG B/W/R/Y (black, white, red and yellow inks)
 //   node render.mjs --set weather_entity=weather.home      with a sample weather forecast
 //
 // For CI: --dump-context <file> writes the Liquid render context as JSON, --body <file>
@@ -85,6 +86,7 @@ const DEVICES = {
   og: { width: 800, height: 480, classes: 'screen--og_png screen--1bit', depth: '1bit', vars: { '--ui-scale': '1.0', '--gap-scale': '1.0' } },
   og2: { width: 800, height: 480, classes: 'screen--og_png screen--2bit', depth: '2bit', vars: { '--ui-scale': '1.0', '--gap-scale': '1.0' } },
   frame: { width: 2560, height: 1440, classes: 'screen--frame screen--color-6a screen--scale-xxlarge', depth: 'color-6a', palette: SPECTRA_6, vars: {} },
+  bwry: { width: 800, height: 480, classes: 'screen--og screen--color-4bwry', depth: 'color-4bwry', palette: ['#000000', '#FFFFFF', '#FF0000', '#FFFF00'], vars: { '--ui-scale': '1.0', '--gap-scale': '1.0' } },
   'frame-portrait': { width: 1440, height: 2560, classes: 'screen--frame screen--portrait screen--color-6a screen--scale-xxlarge', depth: 'color-6a', palette: SPECTRA_6, vars: {} },
 };
 

@@ -239,7 +239,7 @@ only a mix of both the outline. Shared colours snap to what prints evenly (`PRIN
 and `color_style` on `auto` (the default) draws a coloured calendar's timed events as a bar
 in the colour with black text, filling only all-day and multi-day ones. Text colours, the
 snapping and `auto`'s bars are for those panels only: the X and OG must not change, unless
-the owner picks `bars` (any screen) themselves. Judge Frame designs in ink colours, not pure RGB
+the owner picks `bars` (any screen) themselves. The TRMNL OG B/W/R/Y (`og_bwry`, `screen--og screen--color-4bwry`, `render.mjs --device bwry`) is such a panel with black, white, red and yellow: the framework paints `bg--blue`/`violet`/`purple` red and `bg--green`/`lime`/`cyan` yellow, so a shared colour only matches tokens painted in their own hue (`printsOwnHue`), however far (a blue is red, never black: no greys when inks are available). Judge Frame designs in ink colours, not pure RGB
 (the framework's `screen--preview-colors` classes), and view dither patterns 1:1 or
 Lanczos-scaled: image viewers alias them into wrong colours. `render.mjs --device
 frame` maps to the six inks; at `--scale regular` (TRMNL.com) Chromium blurs the pixel
