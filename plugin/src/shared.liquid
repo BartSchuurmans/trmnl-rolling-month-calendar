@@ -946,6 +946,19 @@
         // The hues those panels print (the inks as they look, and the even mixes), for
         // matching a shared colour: a sky blue is the blue ink, not the darker teal
         var PRINTED_HUES = { red: 0, orange: 30, yellow: 52, green: 120, cyan: 185, blue: 225, purple: 290 };
+        // a panel without an ink for a hue paints its token in another ink (bg--blue is red
+        // on black, white, red and yellow): a solid token only counts where it is its own hue
+        var printsOwnHue = function(token) {
+          if (isPatterned(token)) return true;
+          probe.style.color = '';
+          probe.style.color = paintOf(token) || '';
+          var m = /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/.exec(probe.style.color ? getComputedStyle(probe).color : '');
+          probe.style.color = '';
+          if (!m) return false;
+          var h = hsl([m[1] / 255, m[2] / 255, m[3] / 255]).h;
+          var d = Math.abs(h - PRINTED_HUES[token]) % 360;
+          return (d > 180 ? 360 - d : d) <= 45;
+        };
         var SHADES = [10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75];
         var rgbOf = function(c) {
           var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(c).trim());
@@ -981,11 +994,16 @@
             if (c.s < 0.2 || c.l < 0.12 || c.l > 0.93) return { token: c.l < 0.6 ? 'black' : 'white' };
             var even = null, evenDiff = Infinity;
             Object.keys(PRINTED_HUES).forEach(function(token) {
-              if (inkMix(token) === 'mixed') return;
+              if (inkMix(token) === 'mixed' || !printsOwnHue(token)) return;
               var diff = hueDiff(PRINTED_HUES[token], c.h) - (isPatterned(token) ? 0 : 15);
               if (diff < evenDiff) { even = token; evenDiff = diff; }
             });
             if (even && evenDiff <= 45) return { token: even };
+            // a panel with fewer inks (black, white, red and yellow): the nearest ink within
+            // a wider range (a green is yellow, a purple red), else black (a blue: not the red
+            // the framework prints for bg--blue)
+            if (even && evenDiff <= 90) return { token: even };
+            return { token: 'black' };
           }
           if (!colourScreen || c.s < 0.2) {
             return { token: nearest(SHADES.map(function(n) { return 'gray-' + n; }), luma, luma(rgb)) || 'gray-50' };
