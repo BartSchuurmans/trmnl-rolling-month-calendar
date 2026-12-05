@@ -989,8 +989,9 @@
           var hueDiff = function(a, b) { var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
           if (inkPanel) {
             // only what the panel prints evenly: black or white for a grey, else the nearest
-            // ink, or mix of two dark inks (purple, teal); an ink wins a near tie. Nothing
-            // near (a blue on a black, white, red and yellow panel): as on other colour panels
+            // ink, or mix of two dark inks (purple, teal), counting only tokens the panel paints
+            // in their own hue; an ink wins a near tie. With fewer inks (black, white, red and
+            // yellow) the nearest may be far (a green is yellow, a blue red), but never a grey
             if (c.s < 0.2 || c.l < 0.12 || c.l > 0.93) return { token: c.l < 0.6 ? 'black' : 'white' };
             var even = null, evenDiff = Infinity;
             Object.keys(PRINTED_HUES).forEach(function(token) {
@@ -998,12 +999,7 @@
               var diff = hueDiff(PRINTED_HUES[token], c.h) - (isPatterned(token) ? 0 : 15);
               if (diff < evenDiff) { even = token; evenDiff = diff; }
             });
-            if (even && evenDiff <= 45) return { token: even };
-            // a panel with fewer inks (black, white, red and yellow): the nearest ink within
-            // a wider range (a green is yellow, a purple red), else black (a blue: not the red
-            // the framework prints for bg--blue)
-            if (even && evenDiff <= 90) return { token: even };
-            return { token: 'black' };
+            if (even) return { token: even };
           }
           if (!colourScreen || c.s < 0.2) {
             return { token: nearest(SHADES.map(function(n) { return 'gray-' + n; }), luma, luma(rgb)) || 'gray-50' };
