@@ -26,9 +26,14 @@ node render.mjs $common --set "$usual" --device og2 --out "$raw/preview-2bit.png
 # shellcheck disable=SC2086
 node render.mjs --strict --tz Europe/Amsterdam --now 2026-09-30 --device frame --shared-colors --merge-weather trmnl \
     --set weather_temperatures=high_low --work --set calendar_labels=-,M:,S:,M: --set "$usual" --out "$raw/preview-frame.png"
+# The TRMNL OG B/W/R/Y (black, white, red and yellow inks), drawn the same way
+# shellcheck disable=SC2086
+node render.mjs --strict --tz Europe/Amsterdam --now 2026-09-30 --device bwry --shared-colors --merge-weather trmnl \
+    --set weather_temperatures=high_low --work --set calendar_labels=-,M:,S:,M: --set "$usual" --out "$raw/preview-bwry.png"
 rm -f "$raw"/preview*.html
 
 node frame.mjs --model x "$raw/preview.png" "$docs/preview.png"
 node frame.mjs --model og "$raw/preview-1bit.png" "$docs/preview-1bit.png"
 node frame.mjs --model og "$raw/preview-2bit.png" "$docs/preview-2bit.png"
 node frame.mjs --model frame "$raw/preview-frame.png" "$docs/preview-frame.png"
+node frame.mjs --model og "$raw/preview-bwry.png" "$docs/preview-bwry.png"

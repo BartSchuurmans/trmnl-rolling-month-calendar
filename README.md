@@ -3,7 +3,7 @@
 A rolling-month calendar for [TRMNL](https://trmnl.com) e-ink displays: the current week
 and the weeks after it in one grid, with several calendars side by side, a color and a
 prefix per calendar, and half and quadrant views for mashups. Made for the
-**TRMNL X**, and it works on the original TRMNL and the [TRMNL Frame](#on-the-trmnl-frame) too.
+**TRMNL X**, and it works on the original TRMNL, the [OG B/W/R/Y](#on-the-trmnl-og-bwry) and the [TRMNL Frame](#on-the-trmnl-frame) too.
 
 ![preview](docs/preview.png)
 
@@ -98,6 +98,18 @@ keeps its black text, next to a bar in the color. That is **Color style** on `Au
 set it to `Filled events` to fill them all, as other screens do.
 
 ![The calendar on the TRMNL Frame](docs/preview-frame.png)
+
+### On the TRMNL OG B/W/R/Y
+
+The [OG B/W/R/Y](https://trmnl.com/og-bwry) has only black, white, red and yellow inks, so
+`red` and `yellow` are the colors that print solid in **Calendar colors** (`orange` and
+`pink` are dot patterns of red with yellow or white). The framework prints `blue` and
+`purple` there as red, and `green` and `cyan` as yellow. A calendar left at `-` takes its
+plugin's color as the nearest of the two inks: below, Google's Peacock and Sage are
+yellow, Tangerine and Grape red. As on the Frame, timed events keep black text next to a
+bar in the color.
+
+![The calendar on the TRMNL OG B/W/R/Y](docs/preview-bwry.png)
 
 ## Weather
 
