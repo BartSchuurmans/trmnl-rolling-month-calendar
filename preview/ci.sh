@@ -145,6 +145,7 @@ render shared-colors-x --shared-colors --work --expect-events --set calendar_col
 render shared-colors-og --device og --shared-colors --work --expect-events
 render shared-colors-frame --device frame --shared-colors --work --expect-events
 render shared-colors-frame-fill --device frame --shared-colors --work --expect-events --set color_style=fill
+render shared-colors-bwry --device bwry --shared-colors --work --expect-events
 render merge-small-x --merge --scale small --expect-events
 # ... with a forecast from the Weather dropdown: TRMNL's Weather plugin, an Open-Meteo recipe
 render merge-weather-trmnl-x --merge-weather trmnl --expect-events --set weather_temperatures=high_low \

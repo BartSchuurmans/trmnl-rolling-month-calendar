@@ -7,6 +7,7 @@
 //   HA_URL=http://ha:8123 HA_TOKEN=... HA_CALENDARS=calendar.family,calendar.work node render.mjs
 //   node render.mjs --set first_day=0 --set time_format=am/pm --device og
 //   node render.mjs --device frame                      the TRMNL Frame (frame-portrait), as LaraPaper draws it
+//   node render.mjs --device bwry                       the TRMNL OG B/W/R/Y (black, white, red and yellow inks)
 //   node render.mjs --set weather_entity=weather.home      with a sample weather forecast
 //
 // For CI: --dump-context <file> writes the Liquid render context as JSON, --body <file>

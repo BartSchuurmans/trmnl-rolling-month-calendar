@@ -53,11 +53,13 @@ RSpec.describe 'Rolling Month Calendar (Home Assistant)' do
   # itself (upstream item 51)
   FRAME = { device: 'frame', palette: 'color-6a' }.freeze
   FRAME_SCREENS = [FRAME, FRAME.merge(orientation: :portrait)].freeze
+  # The TRMNL OG B/W/R/Y (black, white, red and yellow inks)
+  BWRY = { device: 'og_bwry' }.freeze
 
   TRMNLP::Testing::PUBLISHABLE_RECIPE_VIEWS.each do |view|
     # TRMNL's devices as trmnlp's publishable-recipe checks draw them: the OG at 1 and 2 bits
-    # and the TRMNL X, in landscape and portrait; and the Frame
-    (TRMNLP::Testing::PUBLISHABLE_RECIPE_SCREENS + FRAME_SCREENS).each do |screen_options|
+    # and the TRMNL X, in landscape and portrait; and the Frame and the OG B/W/R/Y
+    (TRMNLP::Testing::PUBLISHABLE_RECIPE_SCREENS + FRAME_SCREENS + [BWRY]).each do |screen_options|
       device = screen_options[:device]
       name = [device, screen_options[:orientation]].compact.join(' ')
       it "draws the #{view} view on #{name} with events and the forecast" do
@@ -146,6 +148,19 @@ RSpec.describe 'Rolling Month Calendar (Home Assistant)' do
     expect(screen).to have_css('.mono-event-bar.bg--yellow.trmnl-bar--ink.trmnl-bar--edge')
     expect(screen).to have_css('.mono-event-bar.bg--purple-30.trmnl-bar--ink')
     expect(screen).to have_no_css(".mono-event--bar[class*='bg--']")
+    expect(screen).to have_css('.mono-event--fill.bg--red', text: 'Bin day')
+    expect(screen.evaluate(UNREADABLE_EVENTS)).to eq([])
+    expect(screen).to have_no_overflow(except: CLIPPED)
+  end
+
+  # The OG B/W/R/Y has inks for red and yellow only (the framework paints bg--blue red):
+  # bars and bands there too, white text on red, black on yellow
+  it 'draws timed events with a bar in the colour on the OG B/W/R/Y' do
+    colors = custom_fields.merge(calendar_colors: 'red,yellow,black')
+    screen = trmnl.render(**BWRY, now:, custom_fields: colors, mocks:)
+
+    expect(screen).to have_css('.mono-event--bar:has(.mono-event-bar.bg--red.trmnl-bar--ink)', text: 'Parent-teacher meeting')
+    expect(screen).to have_css('.mono-event-bar.bg--yellow.trmnl-bar--ink.trmnl-bar--edge')
     expect(screen).to have_css('.mono-event--fill.bg--red', text: 'Bin day')
     expect(screen.evaluate(UNREADABLE_EVENTS)).to eq([])
     expect(screen).to have_no_overflow(except: CLIPPED)

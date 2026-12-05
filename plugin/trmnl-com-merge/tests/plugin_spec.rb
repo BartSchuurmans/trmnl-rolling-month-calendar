@@ -107,6 +107,25 @@ RSpec.describe 'Rolling Month Calendar' do
     expect(screen).to have_no_problems
   end
 
+  # The OG B/W/R/Y has no green or blue ink, and the framework paints bg--green yellow and
+  # bg--blue red: a shared colour takes the nearest ink it has (Sage: yellow), else black
+  # (Peacock), not a red that reads as another calendar's
+  it 'draws the colours calendar plugins share in the inks of the OG B/W/R/Y' do
+    peacock = variables.transform_values do |data|
+      next data unless data.is_a?(Hash) && data['events']
+
+      data.merge('events' => data['events'].map do |e|
+        e.merge('background_color' => { 'Swimming lessons' => '#33B679', 'Bin day' => '#039BE5' }[e['summary']]).compact
+      end)
+    end
+    screen = trmnl.render(device: 'og_bwry', now:, variables: peacock, custom_fields:)
+
+    expect(screen).to have_css('.mono-event--bar:has(.mono-event-bar.bg--yellow.trmnl-bar--ink)', text: 'Swimming lessons')
+    expect(screen).to have_css('.mono-event--fill.bg--black', text: 'Bin day')
+    expect(screen).to have_no_css("[class*='bg--blue'], [class*='bg--green'], [class*='bg--cyan']")
+    expect(screen).to have_no_problems
+  end
+
   it 'draws an empty grid when no calendar is chosen' do
     screen = trmnl.render(device: 'v2', now:, variables:,
                           custom_fields: custom_fields.reject { |key, _| key.match?(/\Acalendar_\d+\z/) })
