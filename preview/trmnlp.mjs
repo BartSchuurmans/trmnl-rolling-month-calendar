@@ -22,7 +22,7 @@ import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 
-const IMAGE = 'trmnl/trmnlp:v0.34.1';
+const IMAGE = 'trmnl/trmnlp:v0.35.0';
 // Rule IDs (as `trmnlp lint` prints them, e.g. no_opacity) of findings that don't apply
 // here, each with why; trmnlp skips them (`ignored_lint_rules`, 0.20.0).
 const LINT_ALLOWED = [
@@ -32,6 +32,16 @@ const LINT_ALLOWED = [
   // CSS's clamp to measure. The rule can only be skipped whole, which also skips its px
   // font-size and orientation checks (upstream item 41).
   'no_style_restyling_framework',
+  // Since 0.35.0 (which stopped counting the title bar's title): no title, value, label or
+  // description, "so the text keeps one size on every screen. Use the framework elements with
+  // lg: steps". One size it is, on purpose: like upstream, the text is 16 CSS px times
+  // --text-ui-scale, so it follows Text Scale as framework text does and is about as big on
+  // the TRMNL X (screen--lg, 1.8x density) as on the OG; the X's extra room goes to more
+  // events. FullCalendar draws the text, through class hooks, so title/label/description
+  // would only rename that size (they are 16px times --text-ui-scale on both too). And
+  // LaraPaper sets no size class (screen--md/lg), so lg: steps never apply there (upstream
+  // items 55 and 57).
+  'framework_elements_used',
 ];
 
 const here = path.dirname(fileURLToPath(import.meta.url));

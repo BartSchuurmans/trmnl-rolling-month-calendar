@@ -83,12 +83,15 @@ UPSTREAM.md for what differs from upstream.
 **Rendering environment.** LaraPaper renders recipes with Browsershot (headless
 Chromium) inside TRMNL framework 3.4.6 (`framework_version` in settings.yml). On the
 TRMNL X it uses a 1872×1404 window at 1×, classes `screen--v2 screen--4bit
-screen--scale-xxlarge`. The framework lays that out at 1040×780 and applies
+screen--scale-xxlarge` (Scale from the screen width unless the device sets its own, 0.48.0+,
+which also adds Text Scale per playlist item; no size class, so `sm:`/`md:`/`lg:` utilities
+never apply there). The framework lays that out at 1040×780 and applies
 `transform: scale(1.8)` to `.screen`, plus `--ui-scale: 1.5`. `render.mjs` reproduces
 this; previews without the framework loaded are misleading (no fonts → Times New
 Roman, wrong sizes). TRMNL.com renders the X at regular scale (`--ui-scale: 1`;
 `render.mjs --scale regular`); owners pick only Text Scale (per device or playlist item),
-and TRMNL applies Scale itself (today only xxsmall, for a 3x3 mashup cell). So on TRMNL.com
+and TRMNL applies Scale itself (today only xxsmall, for a 3x3 mashup cell); it also adds the
+model's size class (X `screen--lg`, OG and Frame `screen--md`). So on TRMNL.com
 the calendar's text follows `--text-ui-scale` (`plugin/<variant>/text-scale.liquid`); on LaraPaper it doesn't follow Scale (see the
 `--font-small-font-size` override in `shared.liquid`) and `event_text_size` (LaraPaper only)
 makes it smaller.
