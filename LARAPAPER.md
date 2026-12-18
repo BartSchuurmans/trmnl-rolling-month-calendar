@@ -32,7 +32,7 @@ flowchart LR
 
 <sub>With Docker Compose, the LaraPaper container runs on any machine that can reach Home Assistant.</sub>
 
-The recipe is tested with LaraPaper 0.51.1 and still works with
+The recipe is tested with LaraPaper 0.52.1 and still works with
 0.43: there, ICS feeds show fewer weeks (see [ICS feeds](#ics-feeds)) and you tick
 **Remove bleed margin?** yourself. The weather needs LaraPaper 0.47.0 or later (see
 [Weather](#weather)).
