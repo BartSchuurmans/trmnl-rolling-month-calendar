@@ -95,20 +95,23 @@ try {
   const frame = page.frameLocator('#preview-frame');
   const rendered = await frame.locator('.trmnl-calendar').first().waitFor({ timeout: 30000 }).then(() => true, () => false);
   check(rendered, 'HTML preview renders the calendar');
-  const preview = await page.$eval('#preview-frame', async (f) => {
-    const doc = f.contentDocument;
+  // LaraPaper 0.52.0 sandboxes the preview (opaque origin), so the parent page can't reach
+  // into it: evaluate inside the frame
+  const previewFrame = await (await page.$('#preview-frame')).contentFrame();
+  const preview = await previewFrame.evaluate(async () => {
+    const doc = document;
     await doc.fonts.ready;
     // the framework's sheet is cross-origin, so its rules can't be read: probe a class it
     // paints (only inside .screen)
     const probe = (doc.querySelector('.screen') ?? doc.body).appendChild(doc.createElement('div'));
     probe.className = 'bg--black';
-    const probeBg = f.contentWindow.getComputedStyle(probe).backgroundColor;
+    const probeBg = getComputedStyle(probe).backgroundColor;
     probe.remove();
     return {
       probeBg,
       sheets: [...doc.styleSheets].map((s) => { try { return [s.href, s.cssRules.length]; } catch { return [s.href, -1]; } })
         .filter(([href]) => href),
-      fullcalendar: !!f.contentWindow.FullCalendar,
+      fullcalendar: !!window.FullCalendar,
       fonts: [...doc.fonts].filter((x) => x.status === 'loaded').map((x) => x.family),
       scripts: [...doc.scripts].map((s) => s.src).filter(Boolean),
     };
