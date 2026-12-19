@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 env:
-  ADDON_IMAGE: ghcr.io/usetrmnl/trmnl-larapaper-amd64:0.52.1
+  ADDON_IMAGE: ghcr.io/usetrmnl/trmnl-larapaper-amd64:0.52.1-1
 
 jobs:
   e2e:
